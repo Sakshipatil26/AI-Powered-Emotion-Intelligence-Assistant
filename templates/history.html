@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>Mood History</title>
+
+    <link
+    rel="stylesheet"
+    href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>📊 Emotion History</h1>
+
+    <a href="/">
+        <button>
+            ← Back To Home
+        </button>
+    </a>
+
+    <div class="history-table">
+
+        <table>
+
+            <thead>
+
+            <tr>
+
+                <th>Date</th>
+                <th>Emotion</th>
+                <th>Stress</th>
+                <th>Confidence</th>
+                <th>Text</th>
+
+            </tr>
+
+            </thead>
+
+            <tbody>
+
+            {% for row in records %}
+
+            <tr>
+
+                <td>{{ row[5] }}</td>
+
+                <td>{{ row[2] }}</td>
+
+                <td>{{ row[4] }}</td>
+
+                <td>
+                    {{ row[3] }}%
+                </td>
+
+                <td>
+                    {{ row[1] }}
+                </td>
+
+            </tr>
+
+            {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+
+</body>
+</html>

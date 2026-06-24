@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<title>AI Analytics Dashboard</title>
+
+<link rel="stylesheet"
+href="{{ url_for('static',
+filename='style.css') }}">
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>📊 Emotion Analytics Dashboard</h1>
+
+<a href="/">
+<button>
+🏠 Home
+</button>
+</a>
+
+<div class="stats-grid">
+
+<div class="card">
+<h3>Total Analyses</h3>
+<p>{{ total_records }}</p>
+</div>
+
+<div class="card">
+<h3>Average Confidence</h3>
+<p>{{ avg_confidence }}%</p>
+</div>
+
+<div class="card">
+<h3>Most Common Emotion</h3>
+<p>{{ top_emotion }}</p>
+</div>
+
+</div>
+
+<div class="chart-container">
+
+{{ pie_chart | safe }}
+
+</div>
+
+<div class="chart-container">
+
+{{ stress_chart | safe }}
+
+</div>
+
+</div>
+
+</body>
+
+</html>

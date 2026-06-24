@@ -1,0 +1,10 @@
+flask
+transformers
+torch
+pandas
+numpy
+plotly
+sqlite3
+SpeechRecognition
+pyttsx3
+nltk

@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Emotion Intelligence Assistant</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <script defer src="{{ url_for('static', filename='app.js') }}"></script>
+</head>
+
+<body>
+
+<div class="theme-toggle">
+    <button id="themeBtn">🌙 Dark Mode</button>
+</div>
+
+<div class="container">
+
+    <div class="hero">
+
+        <h1>🧠 AI Emotion Intelligence Assistant</h1>
+
+        <p>
+            Analyze emotions, understand stress levels,
+            and receive AI-powered wellness recommendations.
+        </p>
+
+    </div>
+
+    <a href="/history">
+
+     <button class="history-btn">
+
+     📊 View History
+
+      </button>
+
+    </a>
+
+    <a href="/dashboard">
+
+      <button class="dashboard-btn">
+
+      📈 Analytics Dashboard
+
+      </button>
+
+    </a>
+
+    <p>
+      Analyze emotions...
+    </p>
+
+    <form method="POST" class="emotion-form">
+
+        <textarea
+                id="text"
+                name="text"
+                placeholder="Tell me how you're feeling today..."
+                required></textarea>
+
+        <div class="buttons">
+
+            <button type="submit">
+                Analyze Emotion
+            </button>
+
+            <button type="button" id="voiceBtn">
+                🎤 Voice Input
+            </button>
+
+        </div>
+
+    </form>
+
+    {% if result %}
+
+    <div class="result-grid">
+
+        <div class="card">
+            <h3>Emotion</h3>
+            <p>{{ result.emotion }}</p>
+        </div>
+
+        <div class="card">
+            <h3>Stress Level</h3>
+            <p>{{ result.stress }}</p>
+        </div>
+
+        <div class="card">
+            <h3>Confidence</h3>
+
+            <div class="progress">
+                <div
+                    class="progress-fill"
+                    style="width: {{ result.confidence }}%;">
+                </div>
+            </div>
+
+            <p>{{ result.confidence }}%</p>
+        </div>
+
+        <button
+        id="speakResultBtn"
+        data-emotion="{{ result.emotion }}"
+        data-stress="{{ result.stress }}"
+        data-motivation="{{ result.motivation }}"
+        >
+
+        🔊 Speak Result
+
+        </button>
+
+
+
+    </div>
+
+    <div class="recommendation-card">
+
+    <h2>🧠 AI Insight</h2>
+
+    <p>{{ result.insight }}</p>
+
+    <h2>💡 Personalized Recommendations</h2>
+
+    <ul>
+        {% for item in result.recommendation %}
+        <li>{{ item }}</li>
+        {% endfor %}
+    </ul>
+
+    <h2>✨ Motivation</h2>
+
+    <p>{{ result.motivation }}</p>
+
+</div>
+
+    {% endif %}
+
+</div>
+
+</body>
+
+</html>
